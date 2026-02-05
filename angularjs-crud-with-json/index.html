@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html ng-app="productApp">
+<head>
+    <meta charset="UTF-8">
+    <title>AngularJS Product CRUD</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+    <script src="controllers/productController.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body ng-controller="ProductController">
+
+    <h2>Product CRUD with AngularJS</h2>
+
+    <!-- Add New Product -->
+    <form ng-submit="addProduct()">
+        <input type="text" ng-model="productName" placeholder="Product Name" required>
+        <input type="text" ng-model="productDesc" placeholder="Description" required>
+        <input type="number" ng-model="productPrice" placeholder="Price" required>
+        <input type="number" ng-model="productQty" placeholder="Quantity" required>
+        <button type="submit">Add Product</button>
+    </form>
+
+    <hr>
+
+    <!-- Product List -->
+    <table border="1" width="100%" cellspacing="0" cellpadding="5">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="product in products">
+                <td>{{product.id}}</td>
+                <td><input type="text" ng-model="product.name" ng-change="updateProduct(product)"></td>
+                <td><input type="text" ng-model="product.description" ng-change="updateProduct(product)"></td>
+                <td><input type="number" ng-model="product.price" ng-change="updateProduct(product)"></td>
+                <td><input type="number" ng-model="product.quantity" ng-change="updateProduct(product)"></td>
+                <td>
+                    <button ng-click="deleteProduct(product.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
